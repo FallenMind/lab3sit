@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Гид по автомобилям</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #222222;
+        }
+
+        .wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 16px 32px;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 8px 16px;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4px 8px;
+            border: 1px solid #000000;
+            border-radius: 18px;
+        }
+
+        .main-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .main-menu li {
+            flex: 0 0 auto;
+        }
+
+        .main-menu a {
+            padding: 6px 16px;
+            border: none;
+            background: #ffffff;
+            color: #2a80ff;
+            text-decoration: none;
+            font-size: 15px;
+            text-align: center;
+            border-radius: 0;
+            display: flex;             
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .main-menu li:first-child a {
+            background: #2a80ff;
+            color: #ffffff;
+            border-radius: 18px;
+        }
+
+        .top-gallery {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .hero-card {
+            flex: 1 1 0;
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .hero-card:nth-child(even) {
+            margin-top: -4px;
+        }
+
+        .middle {
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: 200px 1fr 200px;
+            grid-template-rows: auto auto;
+            gap: 24px;
+        }
+
+        .side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .side-left {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+        }
+
+        .middle-center {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .side-right {
+            grid-column: 3;
+            grid-row: 1 / span 2;
+        }
+
+        .articles {
+            grid-column: 2;
+            grid-row: 2;
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .side-card {
+            background: #ffffff;
+            font-size: 12px;
+            text-align: center;
+            padding: 6px 8px 8px;
+        }
+
+        .teaser-card {
+            background: #ffffff;
+            font-size: 12px;
+            text-align: center;
+            padding: 6px 8px 8px;
+        }
+
+        .small-image {
+            width: 50px;
+            height: 50px;
+            margin: 4px auto 6px;
+            border: 1px solid #1a73e8;
+            object-fit: cover;
+        }
+
+        .side-card-title {
+            font-weight: 600;
+            margin: 4px 0;
+            font-size: 12px;
+        }
+
+        .teaser-title {
+            font-weight: 600;
+            margin: 4px 0;
+            font-size: 12px;
+        }
+
+        .side-card-text {
+            margin: 0;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .teaser-text {
+            margin: 0;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .teasers {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .article-card {
+            flex: 1 1 0;
+            background: #ffffff;
+            border: 1px solid #8ab4f8;
+            padding: 22px 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-radius: 8px;
+            min-height: 260px;
+        }
+
+        .article-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+            text-align: center;
+        }
+
+        .article-text {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 120px;
+            margin-top: 4px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .article-right .article-image {
+            order: 0;
+        }
+
+        .article-right .article-title {
+            order: 1;
+        }
+
+        .article-right .article-text {
+            order: 2;
+        }
+
+        .article-right .article-footer {
+            order: 3;
+        }
+
+        .article-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .article-right .article-footer {
+            justify-content: flex-start;
+        }
+
+        .btn-more {
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 12px;
+            border: 1px solid #1a73e8;
+            background: #1a73e8;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 32px;
+            padding: 14px 16px;
+            background: #ffffff;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .main-menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                column-gap: 8px;
+                row-gap: 4px;
+            }
+
+            .top-gallery {
+                flex-direction: column;
+            }
+
+            .hero-card {
+                flex: 1 1 100%;
+                margin-top: 0;
+            }
+
+            .middle {
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .side-column {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 16px;
+                margin-bottom: 16px;
+            }
+
+            .side-column .side-card {
+                flex: 1 1 calc(50% - 16px);
+            }
+
+            .teasers {
+                flex-wrap: wrap;
+            }
+
+            .teasers .teaser-card {
+                flex: 1 1 calc(50% - 16px);
+            }
+
+            .side-left,
+            .middle-center,
+            .side-right {
+                margin-bottom: 12px;
+            }
+
+            .articles {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                margin-top: 8px;
+            }
+
+            .articles .article-card {
+                flex: 0 0 auto;
+                min-height: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <ul class="main-menu">
+            <li><a href="#">Главная</a></li>
+            <li><a href="#">Модели</a></li>
+            <li><a href="#">Технологии</a></li>
+            <li><a href="#">Советы владельцам</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="wrapper">
+    <section class="top-gallery">
+        <div class="hero-card">
+            <img src="krutoe.jpg" alt="Спортивный автомобиль">
+        </div>
+        <div class="hero-card">
+            <img src="model3.jpg" alt="Электромобиль Tesla Model 3">
+        </div>
+        <div class="hero-card">
+            <img src="octavia.jpg" alt="Skoda Octavia">
+        </div>
+        <div class="hero-card">
+            <img src="passat.jpg" alt="Volkswagen Passat">
+        </div>
+        <div class="hero-card">
+            <img src="prius.jpg" alt="Toyota Prius">
+        </div>
+    </section>
+
+    <section class="middle">
+        <aside class="side-column side-left">
+            <div class="side-card">
+                <img class="small-image" src="krutoe.jpg" alt="История марки">
+                <div class="side-card-title">История бренда</div>
+                <p class="side-card-text">Как марка пришла к современным моделям.</p>
+            </div>
+            <div class="side-card">
+                <img class="small-image" src="prius.jpg" alt="Гибридный автомобиль">
+                <div class="side-card-title">Гибридные технологии</div>
+                <p class="side-card-text">Сочетание экономичности и экологичности.</p>
+            </div>
+            <div class="side-card">
+                <img class="small-image" src="model3.jpg" alt="Спортивный автомобиль">
+                <div class="side-card-title">Спортивные версии</div>
+                <p class="side-card-text">Что отличает заряженные модификации.</p>
+            </div>
+            <div class="side-card">
+                <img class="small-image" src="octavia.jpg" alt="Электромобиль">
+                <div class="side-card-title">Электромобили</div>
+                <p class="side-card-text">Особенности эксплуатации и зарядки.</p>
+            </div>
+        </aside>
+
+        <section class="middle-center">
+            <div class="teasers">
+                <article class="teaser-card">
+                    <img class="small-image" src="octavia.jpg" alt="Семейный автомобиль">
+                    <div class="teaser-title">Семейные авто</div>
+                    <p class="teaser-text">Практичные машины для повседневной жизни.</p>
+                </article>
+                <article class="teaser-card">
+                    <img class="small-image" src="passat.jpg" alt="Бизнес седан">
+                    <div class="teaser-title">Бизнес-класс</div>
+                    <p class="teaser-text">Комфорт и статус в одном автомобиле.</p>
+                </article>
+                <article class="teaser-card">
+                    <img class="small-image" src="prius.jpg" alt="Городской гибрид">
+                    <div class="teaser-title">Городские гибриды</div>
+                    <p class="teaser-text">Минимальный расход в городском цикле.</p>
+                </article>
+            </div>
+        </section>
+
+        <aside class="side-column side-right">
+            <div class="side-card">
+                <img class="small-image" src="krutoe.jpg" alt="Покупка авто">
+                <div class="side-card-title">Покупка с пробегом</div>
+                <p class="side-card-text">На что смотреть при выборе машины.</p>
+            </div>
+            <div class="side-card">
+                <img class="small-image" src="passat.jpg" alt="Сервис">
+                <div class="side-card-title">Обслуживание</div>
+                <p class="side-card-text">Регламент ТО и типичные неисправности.</p>
+            </div>
+            <div class="side-card">
+                <img class="small-image" src="model3.jpg" alt="Тюнинг">
+                <div class="side-card-title">Тюнинг</div>
+                <p class="side-card-text">Как улучшить внешний вид и динамику.</p>
+            </div>
+            <div class="side-card">
+                <img class="small-image" src="prius.jpg" alt="Безопасность">
+                <div class="side-card-title">Безопасность</div>
+                <p class="side-card-text">Системы помощи водителю и рейтинг краш-тестов.</p>
+            </div>
+        </aside>
+
+        <div class="articles">
+            <article class="article-card article-left">
+                <h2 class="article-title">Как выбрать первый автомобиль</h2>
+                <p class="article-text">
+                    Первый автомобиль — это всегда компромисс между ценой, удобством и расходами на эксплуатацию.
+                    Мы разбираем, какие типы кузова и двигателей подойдут новичкам, какие опции действительно важны,
+                    а от чего можно отказаться, чтобы уложиться в бюджет.
+                </p>
+                <img class="article-image" src="octavia.jpg" alt="Skoda Octavia">
+                <div class="article-footer">
+                    <button class="btn-more" type="button">Подробнее »</button>
+                </div>
+            </article>
+
+            <article class="article-card article-right">
+                <img class="article-image" src="prius.jpg" alt="Toyota Prius">
+                <h2 class="article-title">Стоит ли переходить на гибрид или электромобиль</h2>
+                <p class="article-text">
+                    Электро- и гибридные автомобили обещают низкий расход и тихий ход, но требуют иной инфраструктуры
+                    и подхода к обслуживанию. В статье сравниваем общую стоимость владения, комфорт в городе и на трассе,
+                    а также рассказываем, кому такой переход будет особенно выгоден.
+                </p>
+                <div class="article-footer">
+                    <button class="btn-more" type="button">Подробнее »</button>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Группа Б9123 Дмитриенко Виктор
+</footer>
+
+</body>
+</html>
